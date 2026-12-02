@@ -1,0 +1,1519 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Publications – IAIS</title>
+<style>
+  /* ── Reset & Base ── */
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Roboto', Arial, sans-serif; color: #111827; background: #fff; font-size: 15px; line-height: 1.55; }
+  a { color: inherit; text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  img { display: block; max-width: 100%; }
+  ul { list-style: none; }
+  button { cursor: pointer; border: none; background: none; font: inherit; }
+
+  /* ── IAIS Colour Tokens ── */
+  :root {
+    --blue-dark:   #005f99;
+    --blue-mid:    #0085c3;
+    --blue-light:  #28aae1;
+    --divider:     #e5e7eb;
+    --text-main:   #111827;
+    --text-muted:  #6b7280;
+    --text-light:  #9ca3af;
+    --col-ap:      #0276b1;
+    --col-ip:      #2a7a2a;
+    --col-gim:     #6a1b9a;
+    --col-oth:     #c94e00;
+    --col-ann:     #37474f;
+  }
+
+  /* ── Header (unchanged) ── */
+  .site-header { background: #fff; border-bottom: 3px solid var(--blue-light); position: sticky; top: 0; z-index: 200; }
+  .header-inner { max-width: 1360px; margin: 0 auto; padding: 0 32px; display: flex; align-items: center; justify-content: space-between; height: 68px; }
+  .header-logo img { height: 44px; }
+  .main-nav { display: flex; }
+  .main-nav > li { position: relative; }
+  .main-nav > li > a { display: flex; align-items: center; padding: 0 15px; height: 68px; font-size: 14px; font-weight: 600; color: #1a1a2e; border-bottom: 3px solid transparent; transition: border-color .2s, color .2s; }
+  .main-nav > li > a:hover, .main-nav > li.active > a { color: var(--blue-mid); border-bottom-color: var(--blue-light); text-decoration: none; }
+  .main-nav > li > a .caret { margin-left: 4px; font-size: 10px; opacity: .6; }
+  .header-actions { display: flex; align-items: center; gap: 12px; }
+  .header-actions .btn-portal { background: var(--blue-dark); color: #fff; padding: 7px 16px; border-radius: 4px; font-size: 13px; font-weight: 600; }
+  .header-actions .btn-portal:hover { background: var(--blue-mid); text-decoration: none; }
+  .header-actions .btn-search { font-size: 18px; color: var(--text-muted); }
+
+  /* ── Page title bar ── */
+  .page-title-bar { background: var(--blue-dark); color: #fff; padding: 36px 32px 30px; }
+  .page-title-bar .inner { max-width: 1360px; margin: 0 auto; }
+  .page-title-bar h1 { font-size: 30px; font-weight: 700; letter-spacing: -.3px; }
+  .page-title-bar p { margin-top: 8px; font-size: 14px; color: rgba(255,255,255,.75); max-width: 620px; line-height: 1.6; }
+
+  /* ── Main layout ── */
+  .publications-layout {
+    max-width: 1360px;
+    margin: 0 auto;
+    padding: 36px 32px 80px;
+    display: grid;
+    grid-template-columns: 268px 1fr;
+    gap: 56px;
+    align-items: start;
+  }
+
+  /* ══════════════════════════════════════
+     FILTER SIDEBAR — flat / open (IEA-style)
+     No background, no box, no shadow.
+     Groups separated only by thin divider lines.
+  ══════════════════════════════════════ */
+  .filter-sidebar {
+    position: sticky;
+    top: 88px;
+    /* intentionally no background, border, or shadow */
+  }
+
+  /* Sidebar top bar: "Filters" label + clear link */
+  .sidebar-topbar {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    padding-bottom: 16px;
+    border-bottom: 2px solid var(--text-main);
+    margin-bottom: 2px;
+  }
+  .sidebar-topbar .sidebar-title {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--text-main);
+  }
+  .sidebar-topbar .clear-link {
+    font-size: 13px;
+    color: var(--blue-mid);
+    cursor: pointer;
+  }
+  .sidebar-topbar .clear-link:hover { text-decoration: underline; }
+
+  /* Search input */
+  .sidebar-search {
+    padding: 12px 0 0;
+    border-bottom: 1px solid var(--divider);
+    padding-bottom: 14px;
+    margin-bottom: 0;
+  }
+  .sidebar-search input {
+    width: 100%;
+    padding: 8px 10px 8px 32px;
+    border: 1px solid #d1d5db;
+    border-radius: 4px;
+    font-size: 13px;
+    color: var(--text-main);
+    background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' fill='%239ca3af' viewBox='0 0 16 16'%3E%3Cpath d='M11.742 10.344a6.5 6.5 0 1 0-1.397 1.398l3.85 3.85a1 1 0 0 0 1.415-1.415l-3.868-3.833zM12 6.5a5.5 5.5 0 1 1-11 0 5.5 5.5 0 0 1 11 0z'/%3E%3C/svg%3E") 10px center no-repeat;
+    outline: none;
+    transition: border-color .15s;
+  }
+  .sidebar-search input:focus { border-color: var(--blue-mid); }
+  .sidebar-search input::placeholder { color: var(--text-light); }
+
+  /* Filter groups */
+  .filter-group {
+    border-bottom: 1px solid var(--divider);
+  }
+
+  .filter-group-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    cursor: pointer;
+    user-select: none;
+    padding: 13px 0;
+  }
+  .filter-group-header h4 {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text-main);
+  }
+  .toggle-icon {
+    font-size: 11px;
+    color: var(--text-muted);
+    transition: transform .18s;
+    display: inline-block;
+    line-height: 1;
+  }
+  .filter-group-header.collapsed .toggle-icon { transform: rotate(-90deg); }
+  .filter-group-body { padding-bottom: 10px; }
+  .filter-group-body.hidden { display: none; }
+
+  .filter-option {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    padding: 4px 0;
+  }
+  .filter-option input[type="checkbox"] {
+    margin-top: 3px;
+    accent-color: var(--blue-mid);
+    flex-shrink: 0;
+    width: 14px;
+    height: 14px;
+    cursor: pointer;
+  }
+  .filter-option label {
+    font-size: 13.5px;
+    color: #374151;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    width: 100%;
+    line-height: 1.45;
+  }
+  .filter-option label:hover { color: var(--text-main); }
+  .filter-count {
+    font-size: 12px;
+    color: var(--text-light);
+    margin-left: 4px;
+    flex-shrink: 0;
+  }
+
+  /* ICP nested sub-filter */
+  .sub-filter-group {
+    margin: 2px 0 4px 22px;
+  }
+  .sub-filter-toggle {
+    font-size: 12.5px;
+    color: var(--blue-mid);
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    padding: 2px 0 6px;
+  }
+  .sub-filter-toggle:hover { text-decoration: underline; }
+  .sub-filter-body.hidden { display: none; }
+  .sub-filter-body .filter-option label { font-size: 12.5px; }
+
+  /* Year dropdowns */
+  .year-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .filter-select {
+    width: 100%;
+    padding: 7px 24px 7px 9px;
+    border: 1px solid #d1d5db;
+    border-radius: 4px;
+    font-size: 13px;
+    color: var(--text-main);
+    background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='9' height='5' fill='%236b7280' viewBox='0 0 10 6'%3E%3Cpath d='M0 0l5 6 5-6z'/%3E%3C/svg%3E") no-repeat right 8px center;
+    appearance: none;
+    -webkit-appearance: none;
+    outline: none;
+  }
+  .filter-select:focus { border-color: var(--blue-mid); }
+
+  /* ══════════════════════════════════════
+     RESULTS AREA
+  ══════════════════════════════════════ */
+  .results-area {}
+
+  /* Count bar */
+  .results-countbar {
+    padding-bottom: 16px;
+    border-bottom: 2px solid var(--text-main);
+    margin-bottom: 0;
+    font-size: 14px;
+    color: var(--text-muted);
+  }
+  .results-countbar strong { color: var(--text-main); }
+
+  /* Active filter chips */
+  .active-filters { display: flex; flex-wrap: wrap; gap: 7px; padding: 14px 0 0; }
+  .active-filters:empty { display: none; }
+  .filter-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    background: #eff6ff;
+    color: var(--blue-dark);
+    font-size: 12px;
+    font-weight: 600;
+    padding: 4px 10px 4px 12px;
+    border-radius: 20px;
+    border: 1px solid rgba(0,95,153,.2);
+  }
+  .filter-chip .remove { font-size: 13px; cursor: pointer; opacity: .7; }
+  .filter-chip .remove:hover { opacity: 1; }
+
+  /* ══════════════════════════════════════
+     PUBLICATION LIST — flat rows, dividers only
+  ══════════════════════════════════════ */
+  .pub-list {}
+
+  .pub-item {
+    border-bottom: 1px solid var(--divider);
+    padding: 20px 0;
+  }
+  .pub-item:first-child {
+    border-top: 1px solid var(--divider);
+  }
+
+  /* Title */
+  .pub-title {
+    font-size: 16.5px;
+    font-weight: 600;
+    color: var(--text-main);
+    line-height: 1.45;
+    margin-bottom: 7px;
+  }
+  .pub-title a { color: var(--text-main); }
+  .pub-title a:hover { color: var(--blue-mid); text-decoration: none; }
+
+  /* Meta row: Type · Topics · ICPs · Year — plain text, no boxes */
+  .pub-meta {
+    font-size: 13px;
+    color: var(--text-muted);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0;
+    line-height: 1.6;
+  }
+  .pub-type {
+    font-weight: 600;
+    font-size: 13px;
+    margin-right: 0;
+  }
+  .pub-type.ap  { color: var(--col-ap); }
+  .pub-type.ip  { color: var(--col-ip); }
+  .pub-type.gim { color: var(--col-gim); }
+  .pub-type.oth { color: var(--col-oth); }
+  .pub-type.ann { color: var(--col-ann); }
+
+  .meta-sep {
+    margin: 0 7px;
+    color: #d1d5db;
+    font-size: 14px;
+    line-height: 1;
+    align-self: center;
+  }
+  .pub-topic { color: var(--text-muted); }
+  .pub-icp { color: #374151; font-weight: 500; }
+  .pub-year { color: var(--text-muted); }
+
+  /* ── Pagination ── */
+  .pagination {
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    gap: 4px;
+    margin-top: 36px;
+    padding-top: 24px;
+    border-top: 1px solid var(--divider);
+  }
+  .pagination a, .pagination span {
+    min-width: 36px;
+    height: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid var(--divider);
+    border-radius: 4px;
+    font-size: 14px;
+    color: #374151;
+    background: #fff;
+    padding: 0 10px;
+    transition: background .15s, color .15s, border-color .15s;
+  }
+  .pagination a:hover { background: #eff6ff; color: var(--blue-dark); border-color: var(--blue-light); text-decoration: none; }
+  .pagination .current { background: var(--blue-dark); color: #fff; border-color: var(--blue-dark); font-weight: 600; }
+  .pagination .ellipsis { border: none; background: none; color: var(--text-light); min-width: auto; padding: 0 4px; }
+  .pagination .prev-next { font-size: 13px; font-weight: 600; }
+
+  /* ── Footer (unchanged) ── */
+  .site-footer { background: #1a2a3a; color: rgba(255,255,255,.75); padding: 44px 32px 28px; margin-top: 48px; }
+  .footer-inner { max-width: 1360px; margin: 0 auto; }
+  .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 36px; padding-bottom: 32px; border-bottom: 1px solid rgba(255,255,255,.1); margin-bottom: 24px; }
+  .footer-brand img { height: 36px; filter: brightness(0) invert(1); margin-bottom: 14px; }
+  .footer-brand p { font-size: 13px; line-height: 1.65; max-width: 300px; }
+  .footer-col h5 { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .9px; color: #fff; margin-bottom: 14px; }
+  .footer-col ul li { margin-bottom: 8px; }
+  .footer-col ul li a { font-size: 13px; color: rgba(255,255,255,.6); }
+  .footer-col ul li a:hover { color: #fff; text-decoration: none; }
+  .footer-bottom { display: flex; justify-content: space-between; align-items: center; font-size: 12px; color: rgba(255,255,255,.4); }
+  .footer-bottom .social { display: flex; gap: 14px; }
+  .footer-bottom .social a { color: rgba(255,255,255,.6); font-size: 13px; }
+  .footer-bottom .social a:hover { color: #fff; text-decoration: none; }
+
+  /* ── Responsive ── */
+  @media (max-width: 860px) {
+    .publications-layout { grid-template-columns: 1fr; gap: 24px; padding: 24px 20px 60px; }
+    .filter-sidebar { position: static; }
+    .footer-grid { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 540px) {
+    .header-inner { padding: 0 16px; }
+    .main-nav { display: none; }
+    .footer-grid { grid-template-columns: 1fr; }
+    .page-title-bar { padding: 24px 20px 20px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ══════════════════════════════════════════════
+     HEADER (unchanged from live site)
+══════════════════════════════════════════════ -->
+<header class="site-header">
+  <div class="header-inner">
+    <a class="header-logo" href="/">
+      <img src="https://www.iais.org/uploads/2022/02/IAIS_Logo_250px.png" alt="International Association of Insurance Supervisors">
+    </a>
+    <nav>
+      <ul class="main-nav">
+        <li><a href="/about-the-iais/">About the IAIS <span class="caret">▾</span></a></li>
+        <li><a href="/activities-topics/">Activities and Topics <span class="caret">▾</span></a></li>
+        <li class="active"><a href="/publications/">Publications <span class="caret">▾</span></a></li>
+        <li><a href="/consultations/">Consultations</a></li>
+        <li><a href="/news-and-events/">News and Events <span class="caret">▾</span></a></li>
+      </ul>
+    </nav>
+    <div class="header-actions">
+      <a href="/member-portal/" class="btn-portal">Member Portal</a>
+      <button class="btn-search" aria-label="Search">🔍</button>
+    </div>
+  </div>
+</header>
+
+<!-- ══════════════════════════════════════════════
+     PAGE TITLE BAR
+══════════════════════════════════════════════ -->
+<div class="page-title-bar">
+  <div class="inner">
+    <h1>Publications</h1>
+    <p>Browse IAIS supervisory standards, application papers, issues papers, market reports, and other supporting material.</p>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════
+     MAIN LAYOUT
+══════════════════════════════════════════════ -->
+<div class="publications-layout">
+
+  <!-- ══ FILTER SIDEBAR (flat / open — no box) ══ -->
+  <aside class="filter-sidebar">
+
+    <div class="sidebar-topbar">
+      <span class="sidebar-title">Filters</span>
+      <span class="clear-link">Clear all</span>
+    </div>
+
+    <!-- Search -->
+    <div class="sidebar-search">
+      <input type="search" placeholder="Search publications…" aria-label="Search publications">
+    </div>
+
+    <!-- Publication type -->
+    <div class="filter-group">
+      <div class="filter-group-header" onclick="toggleGroup(this)">
+        <h4>Publication type</h4>
+        <span class="toggle-icon">▾</span>
+      </div>
+      <div class="filter-group-body">
+        <div class="filter-option"><input type="checkbox" id="ft-ap"><label for="ft-ap">Application paper <span class="filter-count">28</span></label></div>
+        <div class="filter-option"><input type="checkbox" id="ft-ip"><label for="ft-ip">Issues paper <span class="filter-count">19</span></label></div>
+        <div class="filter-option"><input type="checkbox" id="ft-gi"><label for="ft-gi">Global Insurance Market Report <span class="filter-count">8</span></label></div>
+        <div class="filter-option"><input type="checkbox" id="ft-st"><label for="ft-st">Supervisory standards (ICPs &amp; ComFrame) <span class="filter-count">5</span></label></div>
+        <div class="filter-option"><input type="checkbox" id="ft-ar"><label for="ft-ar">Annual report <span class="filter-count">4</span></label></div>
+        <div class="filter-option"><input type="checkbox" id="ft-nl"><label for="ft-nl">Newsletter <span class="filter-count">3</span></label></div>
+        <div class="filter-option"><input type="checkbox" id="ft-co"><label for="ft-co">Consultation document <span class="filter-count">6</span></label></div>
+        <div class="filter-option"><input type="checkbox" id="ft-ot"><label for="ft-ot">Other supporting material <span class="filter-count">12</span></label></div>
+      </div>
+    </div>
+
+    <!-- Topic -->
+    <div class="filter-group">
+      <div class="filter-group-header" onclick="toggleGroup(this)">
+        <h4>Topic</h4>
+        <span class="toggle-icon">▾</span>
+      </div>
+      <div class="filter-group-body">
+        <div class="filter-option"><input type="checkbox" id="tp-cl"><label for="tp-cl">Climate risk <span class="filter-count">11</span></label></div>
+        <div class="filter-option"><input type="checkbox" id="tp-cy"><label for="tp-cy">Cyber risk <span class="filter-count">5</span></label></div>
+        <div class="filter-option"><input type="checkbox" id="tp-di"><label for="tp-di">Digital innovation <span class="filter-count">7</span></label></div>
+        <div class="filter-option"><input type="checkbox" id="tp-fi"><label for="tp-fi">Financial inclusion <span class="filter-count">9</span></label></div>
+        <div class="filter-option"><input type="checkbox" id="tp-fs"><label for="tp-fs">Financial stability <span class="filter-count">14</span></label></div>
+        <div class="filter-option"><input type="checkbox" id="tp-go"><label for="tp-go">Governance <span class="filter-count">13</span></label></div>
+        <div class="filter-option"><input type="checkbox" id="tp-rm"><label for="tp-rm">Risk management &amp; solvency <span class="filter-count">18</span></label></div>
+        <div class="filter-option"><input type="checkbox" id="tp-re"><label for="tp-re">Resolution &amp; recovery <span class="filter-count">8</span></label></div>
+        <div class="filter-option"><input type="checkbox" id="tp-am"><label for="tp-am">AML/CFT <span class="filter-count">4</span></label></div>
+        <div class="filter-option"><input type="checkbox" id="tp-cb"><label for="tp-cb">Conduct of business <span class="filter-count">16</span></label></div>
+        <!-- ICPs and ComFrame — with nested ICP sub-filter -->
+        <div class="filter-option">
+          <input type="checkbox" id="tp-ic">
+          <label for="tp-ic">ICPs and ComFrame <span class="filter-count">25</span></label>
+        </div>
+        <div class="sub-filter-group">
+          <span class="sub-filter-toggle" onclick="toggleSub(this)">▸ Filter by ICP</span>
+          <div class="sub-filter-body hidden">
+            <div class="filter-option"><input type="checkbox" id="icp1"><label for="icp1">ICP 1 – Objectives, powers and responsibilities</label></div>
+            <div class="filter-option"><input type="checkbox" id="icp2"><label for="icp2">ICP 2 – Supervisor</label></div>
+            <div class="filter-option"><input type="checkbox" id="icp3"><label for="icp3">ICP 3 – Information sharing and confidentiality</label></div>
+            <div class="filter-option"><input type="checkbox" id="icp4"><label for="icp4">ICP 4 – Licensing</label></div>
+            <div class="filter-option"><input type="checkbox" id="icp5"><label for="icp5">ICP 5 – Suitability of persons</label></div>
+            <div class="filter-option"><input type="checkbox" id="icp6"><label for="icp6">ICP 6 – Changes of control and portfolio transfers</label></div>
+            <div class="filter-option"><input type="checkbox" id="icp7"><label for="icp7">ICP 7 – Corporate governance</label></div>
+            <div class="filter-option"><input type="checkbox" id="icp8"><label for="icp8">ICP 8 – Risk management and internal controls</label></div>
+            <div class="filter-option"><input type="checkbox" id="icp9"><label for="icp9">ICP 9 – Supervisory review and reporting</label></div>
+            <div class="filter-option"><input type="checkbox" id="icp10"><label for="icp10">ICP 10 – Preventive and corrective measures</label></div>
+            <div class="filter-option"><input type="checkbox" id="icp11"><label for="icp11">ICP 11 – Enforcement</label></div>
+            <div class="filter-option"><input type="checkbox" id="icp12"><label for="icp12">ICP 12 – Exit from the market and resolution</label></div>
+            <div class="filter-option"><input type="checkbox" id="icp13"><label for="icp13">ICP 13 – Reinsurance and risk transfer</label></div>
+            <div class="filter-option"><input type="checkbox" id="icp14"><label for="icp14">ICP 14 – Valuation</label></div>
+            <div class="filter-option"><input type="checkbox" id="icp15"><label for="icp15">ICP 15 – Investments</label></div>
+            <div class="filter-option"><input type="checkbox" id="icp16"><label for="icp16">ICP 16 – Enterprise risk management for solvency</label></div>
+            <div class="filter-option"><input type="checkbox" id="icp17"><label for="icp17">ICP 17 – Capital adequacy</label></div>
+            <div class="filter-option"><input type="checkbox" id="icp18"><label for="icp18">ICP 18 – Intermediaries</label></div>
+            <div class="filter-option"><input type="checkbox" id="icp19"><label for="icp19">ICP 19 – Conduct of business</label></div>
+            <div class="filter-option"><input type="checkbox" id="icp20"><label for="icp20">ICP 20 – Public disclosure</label></div>
+            <div class="filter-option"><input type="checkbox" id="icp21"><label for="icp21">ICP 21 – Countering fraud in insurance</label></div>
+            <div class="filter-option"><input type="checkbox" id="icp22"><label for="icp22">ICP 22 – AML/CFT</label></div>
+            <div class="filter-option"><input type="checkbox" id="icp23"><label for="icp23">ICP 23 – Group-wide supervision</label></div>
+            <div class="filter-option"><input type="checkbox" id="icp24"><label for="icp24">ICP 24 – Macroprudential supervision</label></div>
+            <div class="filter-option"><input type="checkbox" id="icp25"><label for="icp25">ICP 25 – Supervisory cooperation and coordination</label></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Year -->
+    <div class="filter-group">
+      <div class="filter-group-header" onclick="toggleGroup(this)">
+        <h4>Year</h4>
+        <span class="toggle-icon">▾</span>
+      </div>
+      <div class="filter-group-body">
+        <div class="year-row">
+          <select class="filter-select" aria-label="From year">
+            <option value="">From</option>
+            <option>2000</option><option>2001</option><option>2002</option><option>2003</option>
+            <option>2004</option><option>2005</option><option>2006</option><option>2007</option>
+            <option>2008</option><option>2009</option><option>2010</option><option>2011</option>
+            <option>2012</option><option>2013</option><option>2014</option><option>2015</option>
+            <option>2016</option><option>2017</option><option>2018</option><option>2019</option>
+            <option>2020</option><option>2021</option><option>2022</option><option>2023</option>
+            <option>2024</option><option>2025</option><option>2026</option>
+          </select>
+          <select class="filter-select" aria-label="To year">
+            <option value="">To</option>
+            <option>2000</option><option>2001</option><option>2002</option><option>2003</option>
+            <option>2004</option><option>2005</option><option>2006</option><option>2007</option>
+            <option>2008</option><option>2009</option><option>2010</option><option>2011</option>
+            <option>2012</option><option>2013</option><option>2014</option><option>2015</option>
+            <option>2016</option><option>2017</option><option>2018</option><option>2019</option>
+            <option>2020</option><option>2021</option><option>2022</option><option>2023</option>
+            <option>2024</option><option>2025</option><option selected>2026</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <!-- Language -->
+    <div class="filter-group">
+      <div class="filter-group-header" onclick="toggleGroup(this)">
+        <h4>Language</h4>
+        <span class="toggle-icon">▾</span>
+      </div>
+      <div class="filter-group-body">
+        <div class="filter-option"><input type="checkbox" id="lg-en"><label for="lg-en">English <span class="filter-count">47</span></label></div>
+        <div class="filter-option"><input type="checkbox" id="lg-fr"><label for="lg-fr">French <span class="filter-count">8</span></label></div>
+        <div class="filter-option"><input type="checkbox" id="lg-es"><label for="lg-es">Spanish <span class="filter-count">6</span></label></div>
+        <div class="filter-option"><input type="checkbox" id="lg-ar"><label for="lg-ar">Arabic <span class="filter-count">3</span></label></div>
+        <div class="filter-option"><input type="checkbox" id="lg-ja"><label for="lg-ja">Japanese <span class="filter-count">4</span></label></div>
+        <div class="filter-option"><input type="checkbox" id="lg-pt"><label for="lg-pt">Portuguese <span class="filter-count">2</span></label></div>
+        <div class="filter-option"><input type="checkbox" id="lg-zh"><label for="lg-zh">Chinese <span class="filter-count">3</span></label></div>
+      </div>
+    </div>
+
+  </aside>
+
+  <!-- ══ RESULTS AREA ══ -->
+  <main class="results-area">
+
+    <div class="results-countbar">
+      Showing <strong>50</strong> of <strong>85</strong> publications
+    </div>
+
+    <div class="active-filters" id="activeFilters"></div>
+
+    <!-- ══ PUBLICATION LIST ══ -->
+    <div class="pub-list">
+
+      <div class="pub-item">
+        <div class="pub-title"><a href="https://www.iais.org/uploads/2026/07/Application-Paper-on-recovery-planning.pdf">Application Paper on recovery planning</a></div>
+        <div class="pub-meta">
+          <span class="pub-type ap">Application paper</span>
+          <span class="meta-sep">·</span>
+          <span class="pub-topic">Risk management &amp; solvency</span>
+          <span class="meta-sep">·</span>
+          <span class="pub-topic">Resolution &amp; recovery</span>
+          <span class="meta-sep">·</span>
+          <span class="pub-icp">ICP 16</span>
+          <span class="meta-sep">·</span>
+          <span class="pub-icp">ICP 12</span>
+          <span class="meta-sep">·</span>
+          <span class="pub-icp">ICP 23</span>
+          <span class="meta-sep">·</span>
+          <span class="pub-icp">ICP 25</span>
+          <span class="meta-sep">·</span>
+          <span class="pub-year">2026</span>
+        </div>
+      </div>
+
+      <div class="pub-item">
+        <div class="pub-title"><a href="https://www.iais.org/uploads/2026/07/Application-Paper-on-resolution-powers-preparation-and-plans.pdf">Application Paper on resolution powers preparation and plans</a></div>
+        <div class="pub-meta">
+          <span class="pub-type ap">Application paper</span>
+          <span class="meta-sep">·</span>
+          <span class="pub-topic">Resolution &amp; recovery</span>
+          <span class="meta-sep">·</span>
+          <span class="pub-icp">ICP 12</span>
+          <span class="meta-sep">·</span>
+          <span class="pub-icp">ICP 10</span>
+          <span class="meta-sep">·</span>
+          <span class="pub-icp">ICP 16</span>
+          <span class="meta-sep">·</span>
+          <span class="pub-icp">ICP 25</span>
+          <span class="meta-sep">·</span>
+          <span class="pub-year">2026</span>
+        </div>
+      </div>
+
+      <div class="pub-item">
+        <div class="pub-title"><a href="https://www.iais.org/uploads/2026/02/Application-Paper-on-operational-resilience-objectives-and-toolkit.pdf">Application Paper on operational resilience objectives and toolkit</a></div>
+        <div class="pub-meta">
+          <span class="pub-type ap">Application paper</span>
+          <span class="meta-sep">·</span>
+          <span class="pub-topic">Risk management &amp; solvency</span>
+          <span class="meta-sep">·</span>
+          <span class="pub-topic">Cyber risk</span>
+          <span class="meta-sep">·</span>
+          <span class="pub-icp">ICP 8</span>
+          <span class="meta-sep">·</span>
+          <span class="pub-icp">ICP 7</span>
+          <span class="meta-sep">·</span>
+          <span class="pub-icp">ICP 9</span>
+          <span class="meta-sep">·</span>
+          <span class="pub-icp">ICP 16</span>
+          <span class="meta-sep">·</span>
+          <span class="pub-year">2026</span>
+        </div>
+      </div>
+
+      <div class="pub-item">
+        <div class="pub-title"><a href="https://www.iais.org/uploads/2026/11/Issues-Paper-on-customers-receiving-value-from-insurance-products.pdf">Issues Paper on customers receiving value from insurance products</a></div>
+        <div class="pub-meta">
+          <span class="pub-type ip">Issues paper</span>
+          <span class="meta-sep">·</span>
+          <span class="pub-topic">Conduct of business</span>
+          <span class="meta-sep">·</span>
+          <span class="pub-icp">ICP 19</span>
+          <span class="meta-sep">·</span>
+          <span class="pub-year">2026</span>
+        </div>
+      </div>
+
+      <div class="pub-item">
+        <div class="pub-title"><a href="https://www.iais.org/uploads/2025/07/Application-Paper-on-fair-treatment-of-a-wide-range-of-consumers.pdf">Application Paper on fair treatment of a wide range of consumers</a></div>
+        <div class="pub-meta">
+          <span class="pub-type ap">Application paper</span>
+          <span class="meta-sep">·</span>
+          <span class="pub-topic">Conduct of business</span>
+          <span class="meta-sep">·</span>
+          <span class="pub-icp">ICP 19</span>
+          <span class="meta-sep">·</span>
+          <span class="pub-icp">ICP 7</span>
+          <span class="meta-sep">·</span>
+          <span class="pub-icp">ICP 8</span>
+          <span class="meta-sep">·</span>
+          <span class="pub-year">2025</span>
+        </div>
+      </div>
+
+      <div class="pub-item">
+        <div class="pub-title"><a href="https://www.iais.org/uploads/2025/07/Application-Paper-on-the-supervision-of-artificial-intelligence.pdf">Application Paper on the supervision of artificial intelligence</a></div>
+        <div class="pub-meta">
+          <span class="pub-type ap">Application paper</span>
+          <span class="meta-sep">·</span>
+          <span class="pub-topic">Digital innovation</span>
+          <span class="meta-sep">·</span>
+          <span class="pub-topic">Risk management &amp; solvency</span>
+          <span class="meta-sep">·</span>
+          <span class="pub-icp">ICP 8</span>
+          <span class="meta-sep">·</span>
+          <span class="pub-icp">ICP 7</span>
+          <span class="meta-sep">·</span>
+          <span class="pub-icp">ICP 16</span>
+          <span class="meta-sep">·</span>
+          <span class="pub-icp">ICP 19</span>
+          <span class="meta-sep">·</span>
+          <span class="pub-year">2025</span>
+        </div>
+      </div>
+
+      <div class="pub-item">
+        <div class="pub-title"><a href="https://www.iais.org/uploads/2025/04/Application-Paper-on-the-supervision-of-climate-related-risks-in-the-insurance-sector.pdf">Application Paper on the supervision of climate-related risks in the insurance sector</a></div>
+        <div class="pub-meta">
+          <span class="pub-type ap">Application paper</span>
+          <span class="meta-sep">·</span>
+          <span class="pub-topic">Climate risk</span>
+          <span class="meta-sep">·</span>
+          <span class="pub-icp">ICP 16</span>
+          <span class="meta-sep">·</span>
+          <span class="pub-icp">ICP 7</span>
+          <span class="meta-sep">·</span>
+          <span class="pub-icp">ICP 8</span>
+          <span class="meta-sep">·</span>
+          <span class="pub-icp">ICP 14</span>
+          <span class="meta-sep">·</span>
+          <span class="pub-icp">ICP 15</span>
+          <span class="meta-sep">·</span>
+          <span class="pub-year">2025</span>
+        </div>
+      </div>
+
+      <div class="pub-item">
+        <div class="pub-title"><a href="https://www.iais.org/uploads/2025/11/Issues-Paper-on-structural-shifts-in-the-life-insurance-sector.pdf">Issues Paper on structural shifts in the life insurance sector</a></div>
+        <div class="pub-meta">
+          <span class="pub-type ip">Issues paper</span>
+          <span class="meta-sep">·</span>
+          <span class="pub-topic">Risk management &amp; solvency</span>
+          <span class="meta-sep">·</span>
+          <span class="pub-topic">Financial stability</span>
+          <span class="meta-sep">·</span>
+          <span class="pub-icp">ICP 15</span>
+          <span class="meta-sep">·</span>
+          <span class="pub-icp">ICP 14</span>
+          <span class="meta-sep">·</span>
+          <span class="pub-icp">ICP 17</span>
+          <span class="meta-sep">·</span>
+          <span class="pub-year">2025</span>
+        </div>
+      </div>
+
+      <div class="pub-item">
+        <div class="pub-title"><a href="https://www.iais.org/uploads/2025/12/Global-Insurance-Market-Report-2025.pdf">Global Insurance Market Report (GIMAR) 2025</a></div>
+        <div class="pub-meta">
+          <span class="pub-type gim">Global Insurance Market Report</span>
+          <span class="meta-sep">·</span>
+          <span class="pub-topic">Financial stability</span>
+          <span class="meta-sep">·</span>
+          <span class="pub-topic">Risk management &amp; solvency</span>
+          <span class="meta-sep">·</span>
+          <span class="pub-icp">ICP 24</span>
+          <span class="meta-sep">·</span>
+          <span class="pub-year">2025</span>
+        </div>
+      </div>
+
+      <div class="pub-item">
+        <div class="pub-title"><a href="#">GIMAR 2025 special topic edition on natural catastrophe insurance protection gaps</a></div>
+        <div class="pub-meta">
+          <span class="pub-type gim">Global Insurance Market Report</span>
+          <span class="meta-sep">·</span>
+          <span class="pub-topic">Financial stability</span>
+          <span class="meta-sep">·</span>
+          <span class="pub-topic">Climate risk</span>
+          <span class="meta-sep">·</span>
+          <span class="pub-icp">ICP 24</span>
+          <span class="meta-sep">·</span>
+          <span class="pub-icp">ICP 13</span>
+          <span class="meta-sep">·</span>
+          <span class="pub-year">2025</span>
+        </div>
+      </div>
+
+      <div class="pub-item">
+        <div class="pub-title"><a href="https://www.iais.org/uploads/2024/11/Application-paper-on-supervising-DEI-the-governance-risk-management-and-culture-perspective.pdf">Application paper on supervising DEI – the governance, risk management and culture perspective</a></div>
+        <div class="pub-meta">
+          <span class="pub-type ap">Application paper</span>
+          <span class="meta-sep">·</span>
+          <span class="pub-topic">Governance</span>
+          <span class="meta-sep">·</span>
+          <span class="pub-icp">ICP 7</span>
+          <span class="meta-sep">·</span>
+          <span class="pub-icp">ICP 8</span>
+          <span class="meta-sep">·</span>
+          <span class="pub-icp">ICP 19</span>
+          <span class="meta-sep">·</span>
+          <span class="pub-year">2024</span>
+        </div>
+      </div>
+
+      <div class="pub-item">
+        <div class="pub-title"><a href="#">Global Insurance Market Report (GIMAR) 2024</a></div>
+        <div class="pub-meta">
+          <span class="pub-type gim">Global Insurance Market Report</span>
+          <span class="meta-sep">·</span>
+          <span class="pub-topic">Financial stability</span>
+          <span class="meta-sep">·</span>
+          <span class="pub-icp">ICP 24</span>
+          <span class="meta-sep">·</span>
+          <span class="pub-year">2024</span>
+        </div>
+      </div>
+
+      <div class="pub-item">
+        <div class="pub-title"><a href="https://www.iais.org/uploads/2023/12/Issues-Paper-on-roles-and-functioning-of-policyholder-protection-schemes-PPSs.pdf">Issues Paper on roles and functioning of policyholder protection schemes (PPSs)</a></div>
+        <div class="pub-meta">
+          <span class="pub-type ip">Issues paper</span>
+          <span class="meta-sep">·</span>
+          <span class="pub-topic">Resolution &amp; recovery</span>
+          <span class="meta-sep">·</span>
+          <span class="pub-icp">ICP 12</span>
+          <span class="meta-sep">·</span>
+          <span class="pub-icp">ICP 1</span>
+          <span class="meta-sep">·</span>
+          <span class="pub-year">2023</span>
+        </div>
+      </div>
+
+      <div class="pub-item">
+        <div class="pub-title"><a href="https://www.iais.org/uploads/2023/05/Issues-Paper-on-Insurance-Sector-Operational-Resilience.pdf">Issues Paper on Insurance Sector Operational Resilience</a></div>
+        <div class="pub-meta">
+          <span class="pub-type ip">Issues paper</span>
+          <span class="meta-sep">·</span>
+          <span class="pub-topic">Cyber risk</span>
+          <span class="meta-sep">·</span>
+          <span class="pub-topic">Risk management &amp; solvency</span>
+          <span class="meta-sep">·</span>
+          <span class="pub-icp">ICP 8</span>
+          <span class="meta-sep">·</span>
+          <span class="pub-icp">ICP 7</span>
+          <span class="meta-sep">·</span>
+          <span class="pub-icp">ICP 9</span>
+          <span class="meta-sep">·</span>
+          <span class="pub-icp">ICP 12</span>
+          <span class="meta-sep">·</span>
+          <span class="pub-year">2023</span>
+        </div>
+      </div>
+
+      <div class="pub-item">
+        <div class="pub-title"><a href="https://www.iais.org/uploads/2023/04/GIMAR-2023-special-topic-edition-on-cyber.pdf">GIMAR 2023 special topic edition on cyber</a></div>
+        <div class="pub-meta">
+          <span class="pub-type gim">Global Insurance Market Report</span>
+          <span class="meta-sep">·</span>
+          <span class="pub-topic">Cyber risk</span>
+          <span class="meta-sep">·</span>
+          <span class="pub-topic">Financial stability</span>
+          <span class="meta-sep">·</span>
+          <span class="pub-icp">ICP 24</span>
+          <span class="meta-sep">·</span>
+          <span class="pub-icp">ICP 8</span>
+          <span class="meta-sep">·</span>
+          <span class="pub-year">2023</span>
+        </div>
+      </div>
+
+      <div class="pub-item">
+        <div class="pub-title"><a href="https://www.iais.org/uploads/2022/01/211111-Application-Paper-on-Combating-Money-Laundering-and-Terrorist-Financing.pdf">Application Paper on Combating Money Laundering and Terrorist Financing</a></div>
+        <div class="pub-meta">
+          <span class="pub-type ap">Application paper</span>
+          <span class="meta-sep">·</span>
+          <span class="pub-topic">AML/CFT</span>
+          <span class="meta-sep">·</span>
+          <span class="pub-icp">ICP 22</span>
+          <span class="meta-sep">·</span>
+          <span class="pub-icp">ICP 18</span>
+          <span class="meta-sep">·</span>
+          <span class="pub-year">2021</span>
+        </div>
+      </div>
+
+      <div class="pub-item">
+        <div class="pub-title"><a href="https://www.iais.org/uploads/2022/01/211111-Application-Paper-on-Supervisory-Colleges.pdf">Application Paper on Supervisory Colleges</a></div>
+        <div class="pub-meta">
+          <span class="pub-type ap">Application paper</span>
+          <span class="meta-sep">·</span>
+          <span class="pub-topic">Governance</span>
+          <span class="meta-sep">·</span>
+          <span class="pub-icp">ICP 25</span>
+          <span class="meta-sep">·</span>
+          <span class="pub-icp">ICP 2</span>
+          <span class="meta-sep">·</span>
+          <span class="pub-icp">ICP 3</span>
+          <span class="meta-sep">·</span>
+          <span class="pub-icp">ICP 23</span>
+          <span class="meta-sep">·</span>
+          <span class="pub-year">2021</span>
+        </div>
+      </div>
+
+      <div class="pub-item">
+        <div class="pub-title"><a href="https://www.iais.org/uploads/2022/01/210830-Application-Paper-on-Macroprudential-Supervision.pdf">Application Paper on Macroprudential Supervision</a></div>
+        <div class="pub-meta">
+          <span class="pub-type ap">Application paper</span>
+          <span class="meta-sep">·</span>
+          <span class="pub-topic">Financial stability</span>
+          <span class="meta-sep">·</span>
+          <span class="pub-icp">ICP 24</span>
+          <span class="meta-sep">·</span>
+          <span class="pub-icp">ICP 3</span>
+          <span class="meta-sep">·</span>
+          <span class="pub-icp">ICP 25</span>
+          <span class="meta-sep">·</span>
+          <span class="pub-year">2021</span>
+        </div>
+      </div>
+
+      <div class="pub-item">
+        <div class="pub-title"><a href="https://www.iais.org/uploads/2022/01/210623-Application-Paper-on-Resolution-Powers-and-Planning.pdf">Application Paper on Resolution Powers and Planning</a></div>
+        <div class="pub-meta">
+          <span class="pub-type ap">Application paper</span>
+          <span class="meta-sep">·</span>
+          <span class="pub-topic">Resolution &amp; recovery</span>
+          <span class="meta-sep">·</span>
+          <span class="pub-icp">ICP 12</span>
+          <span class="meta-sep">·</span>
+          <span class="pub-icp">ICP 10</span>
+          <span class="meta-sep">·</span>
+          <span class="pub-icp">ICP 25</span>
+          <span class="meta-sep">·</span>
+          <span class="pub-year">2021</span>
+        </div>
+      </div>
+
+      <div class="pub-item">
+        <div class="pub-title"><a href="https://www.iais.org/uploads/2022/01/210623-Application-Paper-on-Supervision-of-Control-Functions1.pdf">Application Paper on Supervision of Control Functions</a></div>
+        <div class="pub-meta">
+          <span class="pub-type ap">Application paper</span>
+          <span class="meta-sep">·</span>
+          <span class="pub-topic">Governance</span>
+          <span class="meta-sep">·</span>
+          <span class="pub-topic">Risk management &amp; solvency</span>
+          <span class="meta-sep">·</span>
+          <span class="pub-icp">ICP 8</span>
+          <span class="meta-sep">·</span>
+          <span class="pub-icp">ICP 5</span>
+          <span class="meta-sep">·</span>
+          <span class="pub-icp">ICP 7</span>
+          <span class="meta-sep">·</span>
+          <span class="pub-year">2021</span>
+        </div>
+      </div>
+
+      <div class="pub-item">
+        <div class="pub-title"><a href="https://www.iais.org/uploads/2025/04/210525-Application-Paper-on-the-Supervision-of-Climate-related-Risks-in-the-Insurance-Sector.pdf">Application Paper on the Supervision of Climate-related Risks in the Insurance Sector</a></div>
+        <div class="pub-meta">
+          <span class="pub-type ap">Application paper</span>
+          <span class="meta-sep">·</span>
+          <span class="pub-topic">Climate risk</span>
+          <span class="meta-sep">·</span>
+          <span class="pub-icp">ICP 16</span>
+          <span class="meta-sep">·</span>
+          <span class="pub-icp">ICP 7</span>
+          <span class="meta-sep">·</span>
+          <span class="pub-icp">ICP 8</span>
+          <span class="meta-sep">·</span>
+          <span class="pub-icp">ICP 15</span>
+          <span class="meta-sep">·</span>
+          <span class="pub-year">2021</span>
+        </div>
+      </div>
+
+      <div class="pub-item">
+        <div class="pub-title"><a href="#">Application Paper on the Supervision of Climate-related Risks in the Insurance Sector <em>[In French]</em></a></div>
+        <div class="pub-meta">
+          <span class="pub-type ap">Application paper</span>
+          <span class="meta-sep">·</span>
+          <span class="pub-topic">Climate risk</span>
+          <span class="meta-sep">·</span>
+          <span class="pub-icp">ICP 16</span>
+          <span class="meta-sep">·</span>
+          <span class="pub-year">2024</span>
+        </div>
+      </div>
+
+      <div class="pub-item">
+        <div class="pub-title"><a href="#">Application Paper on Supervision of Control Functions <em>[In Japanese]</em></a></div>
+        <div class="pub-meta">
+          <span class="pub-type ap">Application paper</span>
+          <span class="meta-sep">·</span>
+          <span class="pub-topic">Governance</span>
+          <span class="meta-sep">·</span>
+          <span class="pub-icp">ICP 8</span>
+          <span class="meta-sep">·</span>
+          <span class="pub-year">2023</span>
+        </div>
+      </div>
+
+      <div class="pub-item">
+        <div class="pub-title"><a href="https://www.iais.org/uploads/2022/01/211111-Issues-Paper-on-Insurer-Culture.pdf">Issues Paper on Insurer Culture</a></div>
+        <div class="pub-meta">
+          <span class="pub-type ip">Issues paper</span>
+          <span class="meta-sep">·</span>
+          <span class="pub-topic">Governance</span>
+          <span class="meta-sep">·</span>
+          <span class="pub-topic">Conduct of business</span>
+          <span class="meta-sep">·</span>
+          <span class="pub-icp">ICP 7</span>
+          <span class="meta-sep">·</span>
+          <span class="pub-icp">ICP 8</span>
+          <span class="meta-sep">·</span>
+          <span class="pub-icp">ICP 19</span>
+          <span class="meta-sep">·</span>
+          <span class="pub-year">2021</span>
+        </div>
+      </div>
+
+      <div class="pub-item">
+        <div class="pub-title"><a href="https://www.iais.org/uploads/2022/01/200629-Application-Paper-on-Liquidity-Risk-Management.pdf">Application Paper on Liquidity Risk Management</a></div>
+        <div class="pub-meta">
+          <span class="pub-type ap">Application paper</span>
+          <span class="meta-sep">·</span>
+          <span class="pub-topic">Risk management &amp; solvency</span>
+          <span class="meta-sep">·</span>
+          <span class="pub-topic">Financial stability</span>
+          <span class="meta-sep">·</span>
+          <span class="pub-icp">ICP 16</span>
+          <span class="meta-sep">·</span>
+          <span class="pub-icp">ICP 24</span>
+          <span class="meta-sep">·</span>
+          <span class="pub-year">2020</span>
+        </div>
+      </div>
+
+      <div class="pub-item">
+        <div class="pub-title"><a href="https://www.iais.org/uploads/2022/01/200319-Issues-Paper-on-Use-of-Big-Data-Analytics-in-Insurance-FINAL.pdf">Issues Paper on Use of Big Data Analytics in Insurance</a></div>
+        <div class="pub-meta">
+          <span class="pub-type ip">Issues paper</span>
+          <span class="meta-sep">·</span>
+          <span class="pub-topic">Digital innovation</span>
+          <span class="meta-sep">·</span>
+          <span class="pub-topic">Conduct of business</span>
+          <span class="meta-sep">·</span>
+          <span class="pub-icp">ICP 8</span>
+          <span class="meta-sep">·</span>
+          <span class="pub-icp">ICP 19</span>
+          <span class="meta-sep">·</span>
+          <span class="pub-year">2020</span>
+        </div>
+      </div>
+
+      <div class="pub-item">
+        <div class="pub-title"><a href="#">Issues Paper on the Implementation of the TCFD Recommendations</a></div>
+        <div class="pub-meta">
+          <span class="pub-type ip">Issues paper</span>
+          <span class="meta-sep">·</span>
+          <span class="pub-topic">Climate risk</span>
+          <span class="meta-sep">·</span>
+          <span class="pub-icp">ICP 20</span>
+          <span class="meta-sep">·</span>
+          <span class="pub-icp">ICP 16</span>
+          <span class="meta-sep">·</span>
+          <span class="pub-icp">ICP 9</span>
+          <span class="meta-sep">·</span>
+          <span class="pub-year">2020</span>
+        </div>
+      </div>
+
+      <div class="pub-item">
+        <div class="pub-title"><a href="https://www.iais.org/uploads/2022/01/191125-Application-Paper-on-Recovery-Planning.pdf">Application Paper on Recovery Planning</a></div>
+        <div class="pub-meta">
+          <span class="pub-type ap">Application paper</span>
+          <span class="meta-sep">·</span>
+          <span class="pub-topic">Resolution &amp; recovery</span>
+          <span class="meta-sep">·</span>
+          <span class="pub-icp">ICP 16</span>
+          <span class="meta-sep">·</span>
+          <span class="pub-icp">ICP 12</span>
+          <span class="meta-sep">·</span>
+          <span class="pub-icp">ICP 23</span>
+          <span class="meta-sep">·</span>
+          <span class="pub-icp">ICP 25</span>
+          <span class="meta-sep">·</span>
+          <span class="pub-year">2019</span>
+        </div>
+      </div>
+
+      <div class="pub-item">
+        <div class="pub-title"><a href="https://www.iais.org/uploads/2022/01/190227-Application-Paper-on-Proactive-Supervision-of-Corporate-Governance.pdf">Application Paper on Proactive Supervision of Corporate Governance</a></div>
+        <div class="pub-meta">
+          <span class="pub-type ap">Application paper</span>
+          <span class="meta-sep">·</span>
+          <span class="pub-topic">Governance</span>
+          <span class="meta-sep">·</span>
+          <span class="pub-icp">ICP 7</span>
+          <span class="meta-sep">·</span>
+          <span class="pub-icp">ICP 2</span>
+          <span class="meta-sep">·</span>
+          <span class="pub-icp">ICP 5</span>
+          <span class="meta-sep">·</span>
+          <span class="pub-icp">ICP 8</span>
+          <span class="meta-sep">·</span>
+          <span class="pub-year">2019</span>
+        </div>
+      </div>
+
+      <div class="pub-item">
+        <div class="pub-title"><a href="https://www.iais.org/uploads/2022/01/181108-Application-Paper-on-Supervision-of-Insurer-Cybersecurity.pdf">Application Paper on Supervision of Insurer Cybersecurity</a></div>
+        <div class="pub-meta">
+          <span class="pub-type ap">Application paper</span>
+          <span class="meta-sep">·</span>
+          <span class="pub-topic">Cyber risk</span>
+          <span class="meta-sep">·</span>
+          <span class="pub-topic">Risk management &amp; solvency</span>
+          <span class="meta-sep">·</span>
+          <span class="pub-icp">ICP 8</span>
+          <span class="meta-sep">·</span>
+          <span class="pub-icp">ICP 18</span>
+          <span class="meta-sep">·</span>
+          <span class="pub-year">2018</span>
+        </div>
+      </div>
+
+      <div class="pub-item">
+        <div class="pub-title"><a href="https://www.iais.org/uploads/2022/01/181108-Application-Paper-on-the-Composition-and-the-Role-of-the-Board.pdf">Application Paper on the Composition and the Role of the Board</a></div>
+        <div class="pub-meta">
+          <span class="pub-type ap">Application paper</span>
+          <span class="meta-sep">·</span>
+          <span class="pub-topic">Governance</span>
+          <span class="meta-sep">·</span>
+          <span class="pub-icp">ICP 7</span>
+          <span class="meta-sep">·</span>
+          <span class="pub-icp">ICP 5</span>
+          <span class="meta-sep">·</span>
+          <span class="pub-icp">ICP 8</span>
+          <span class="meta-sep">·</span>
+          <span class="pub-year">2018</span>
+        </div>
+      </div>
+
+      <div class="pub-item">
+        <div class="pub-title"><a href="https://www.iais.org/uploads/2022/01/180727-SIF-IAIS-Issues-Paper-on-Climate-Changes-Risk.pdf">Issues Paper on Climate Change Risks to the Insurance Sector</a></div>
+        <div class="pub-meta">
+          <span class="pub-type ip">Issues paper</span>
+          <span class="meta-sep">·</span>
+          <span class="pub-topic">Climate risk</span>
+          <span class="meta-sep">·</span>
+          <span class="pub-topic">Financial stability</span>
+          <span class="meta-sep">·</span>
+          <span class="pub-icp">ICP 16</span>
+          <span class="meta-sep">·</span>
+          <span class="pub-icp">ICP 7</span>
+          <span class="meta-sep">·</span>
+          <span class="pub-icp">ICP 8</span>
+          <span class="meta-sep">·</span>
+          <span class="pub-icp">ICP 15</span>
+          <span class="meta-sep">·</span>
+          <span class="pub-year">2018</span>
+        </div>
+      </div>
+
+      <div class="pub-item">
+        <div class="pub-title"><a href="https://www.iais.org/uploads/2022/01/181112-Issues-Paper-on-Increasing-Digitalisation-in-Insurance-and-its-Potential-Impact-on-Consumer-Outcomes.pdf">Issues Paper on Increasing Digitalisation in Insurance and its Potential Impact on Consumer Outcomes</a></div>
+        <div class="pub-meta">
+          <span class="pub-type ip">Issues paper</span>
+          <span class="meta-sep">·</span>
+          <span class="pub-topic">Digital innovation</span>
+          <span class="meta-sep">·</span>
+          <span class="pub-topic">Conduct of business</span>
+          <span class="meta-sep">·</span>
+          <span class="pub-icp">ICP 19</span>
+          <span class="meta-sep">·</span>
+          <span class="pub-icp">ICP 8</span>
+          <span class="meta-sep">·</span>
+          <span class="pub-icp">ICP 18</span>
+          <span class="meta-sep">·</span>
+          <span class="pub-year">2018</span>
+        </div>
+      </div>
+
+      <div class="pub-item">
+        <div class="pub-title"><a href="https://www.iais.org/uploads/2022/01/171109-Application-Paper-on-Group-Corporate-Governance.pdf">Application Paper on Group Corporate Governance</a></div>
+        <div class="pub-meta">
+          <span class="pub-type ap">Application paper</span>
+          <span class="meta-sep">·</span>
+          <span class="pub-topic">Governance</span>
+          <span class="meta-sep">·</span>
+          <span class="pub-icp">ICP 7</span>
+          <span class="meta-sep">·</span>
+          <span class="pub-icp">ICP 2</span>
+          <span class="meta-sep">·</span>
+          <span class="pub-icp">ICP 3</span>
+          <span class="meta-sep">·</span>
+          <span class="pub-icp">ICP 8</span>
+          <span class="meta-sep">·</span>
+          <span class="pub-icp">ICP 23</span>
+          <span class="meta-sep">·</span>
+          <span class="pub-year">2017</span>
+        </div>
+      </div>
+
+      <div class="pub-item">
+        <div class="pub-title"><a href="https://www.iais.org/uploads/2022/01/171124-Application-Paper-on-Product-Oversight-in-Inclusive-Insurance.pdf">Application Paper on Product Oversight in Inclusive Insurance</a></div>
+        <div class="pub-meta">
+          <span class="pub-type ap">Application paper</span>
+          <span class="meta-sep">·</span>
+          <span class="pub-topic">Conduct of business</span>
+          <span class="meta-sep">·</span>
+          <span class="pub-topic">Financial inclusion</span>
+          <span class="meta-sep">·</span>
+          <span class="pub-icp">ICP 19</span>
+          <span class="meta-sep">·</span>
+          <span class="pub-icp">ICP 18</span>
+          <span class="meta-sep">·</span>
+          <span class="pub-year">2017</span>
+        </div>
+      </div>
+
+      <div class="pub-item">
+        <div class="pub-title"><a href="https://www.iais.org/uploads/2022/01/161115-Application-Paper-on-intermediaries-supervision_final.pdf">Application Paper on Approaches to Supervising the Conduct of Intermediaries</a></div>
+        <div class="pub-meta">
+          <span class="pub-type ap">Application paper</span>
+          <span class="meta-sep">·</span>
+          <span class="pub-topic">Conduct of business</span>
+          <span class="meta-sep">·</span>
+          <span class="pub-icp">ICP 18</span>
+          <span class="meta-sep">·</span>
+          <span class="pub-icp">ICP 19</span>
+          <span class="meta-sep">·</span>
+          <span class="pub-year">2016</span>
+        </div>
+      </div>
+
+      <div class="pub-item">
+        <div class="pub-title"><a href="https://www.iais.org/uploads/2022/01/160812-Issues-Paper-on-Cyber-Risk-to-the-Insurance-Sector_final.pdf">Issues Paper on Cyber Risk to the Insurance Sector</a></div>
+        <div class="pub-meta">
+          <span class="pub-type ip">Issues paper</span>
+          <span class="meta-sep">·</span>
+          <span class="pub-topic">Cyber risk</span>
+          <span class="meta-sep">·</span>
+          <span class="pub-icp">ICP 8</span>
+          <span class="meta-sep">·</span>
+          <span class="pub-icp">ICP 3</span>
+          <span class="meta-sep">·</span>
+          <span class="pub-icp">ICP 7</span>
+          <span class="meta-sep">·</span>
+          <span class="pub-icp">ICP 9</span>
+          <span class="meta-sep">·</span>
+          <span class="pub-year">2016</span>
+        </div>
+      </div>
+
+      <div class="pub-item">
+        <div class="pub-title"><a href="https://www.iais.org/uploads/2022/01/151126-Application-Paper-on-Captive-Insurers-FINAL.pdf">Application Paper on Regulation and Supervision of Captive Insurers</a></div>
+        <div class="pub-meta">
+          <span class="pub-type ap">Application paper</span>
+          <span class="meta-sep">·</span>
+          <span class="pub-topic">Risk management &amp; solvency</span>
+          <span class="meta-sep">·</span>
+          <span class="pub-icp">ICP 4</span>
+          <span class="meta-sep">·</span>
+          <span class="pub-icp">ICP 7</span>
+          <span class="meta-sep">·</span>
+          <span class="pub-icp">ICP 9</span>
+          <span class="meta-sep">·</span>
+          <span class="pub-icp">ICP 16</span>
+          <span class="meta-sep">·</span>
+          <span class="pub-year">2015</span>
+        </div>
+      </div>
+
+      <div class="pub-item">
+        <div class="pub-title"><a href="https://www.iais.org/uploads/2022/01/151123-Issues-Paper-on-Conduct-of-Business-Risk-and-its-Management.pdf">Issues Paper on Conduct of Business Risk and Its Management</a></div>
+        <div class="pub-meta">
+          <span class="pub-type ip">Issues paper</span>
+          <span class="meta-sep">·</span>
+          <span class="pub-topic">Conduct of business</span>
+          <span class="meta-sep">·</span>
+          <span class="pub-icp">ICP 19</span>
+          <span class="meta-sep">·</span>
+          <span class="pub-icp">ICP 8</span>
+          <span class="meta-sep">·</span>
+          <span class="pub-icp">ICP 9</span>
+          <span class="meta-sep">·</span>
+          <span class="pub-icp">ICP 16</span>
+          <span class="meta-sep">·</span>
+          <span class="pub-year">2015</span>
+        </div>
+      </div>
+
+      <div class="pub-item">
+        <div class="pub-title"><a href="https://www.iais.org/uploads/2022/01/151111-Issues-Paper-Conduct-of-Business-in-Inclusive-Insurance.pdf">Issues Paper on Conduct of Business in Inclusive Insurance</a></div>
+        <div class="pub-meta">
+          <span class="pub-type ip">Issues paper</span>
+          <span class="meta-sep">·</span>
+          <span class="pub-topic">Conduct of business</span>
+          <span class="meta-sep">·</span>
+          <span class="pub-topic">Financial inclusion</span>
+          <span class="meta-sep">·</span>
+          <span class="pub-icp">ICP 19</span>
+          <span class="meta-sep">·</span>
+          <span class="pub-icp">ICP 18</span>
+          <span class="meta-sep">·</span>
+          <span class="pub-icp">ICP 4</span>
+          <span class="meta-sep">·</span>
+          <span class="pub-year">2015</span>
+        </div>
+      </div>
+
+      <div class="pub-item">
+        <div class="pub-title"><a href="https://www.iais.org/uploads/2022/01/Application_Paper_COB_supervison_final.pdf.pdf">Application Paper on Approaches to Conduct of Business Supervision</a></div>
+        <div class="pub-meta">
+          <span class="pub-type ap">Application paper</span>
+          <span class="meta-sep">·</span>
+          <span class="pub-topic">Conduct of business</span>
+          <span class="meta-sep">·</span>
+          <span class="pub-icp">ICP 19</span>
+          <span class="meta-sep">·</span>
+          <span class="pub-icp">ICP 9</span>
+          <span class="meta-sep">·</span>
+          <span class="pub-year">2014</span>
+        </div>
+      </div>
+
+      <div class="pub-item">
+        <div class="pub-title"><a href="https://www.iais.org/uploads/2022/01/Application_paper_on_fraud_in_insurance.pdf.pdf">Application Paper on Fraud in Insurance</a></div>
+        <div class="pub-meta">
+          <span class="pub-type ap">Application paper</span>
+          <span class="meta-sep">·</span>
+          <span class="pub-topic">AML/CFT</span>
+          <span class="meta-sep">·</span>
+          <span class="pub-icp">ICP 21</span>
+          <span class="meta-sep">·</span>
+          <span class="pub-icp">ICP 7</span>
+          <span class="meta-sep">·</span>
+          <span class="pub-icp">ICP 8</span>
+          <span class="meta-sep">·</span>
+          <span class="pub-icp">ICP 19</span>
+          <span class="meta-sep">·</span>
+          <span class="pub-year">2014</span>
+        </div>
+      </div>
+
+      <div class="pub-item">
+        <div class="pub-title"><a href="https://www.iais.org/uploads/2022/01/Issues_Paper_on_Approaches_to_Group_Corporate_Governance.pdf.pdf">Issues Paper on Approaches to Group Corporate Governance</a></div>
+        <div class="pub-meta">
+          <span class="pub-type ip">Issues paper</span>
+          <span class="meta-sep">·</span>
+          <span class="pub-topic">Governance</span>
+          <span class="meta-sep">·</span>
+          <span class="pub-icp">ICP 7</span>
+          <span class="meta-sep">·</span>
+          <span class="pub-icp">ICP 4</span>
+          <span class="meta-sep">·</span>
+          <span class="pub-icp">ICP 8</span>
+          <span class="meta-sep">·</span>
+          <span class="pub-icp">ICP 23</span>
+          <span class="meta-sep">·</span>
+          <span class="pub-year">2014</span>
+        </div>
+      </div>
+
+      <div class="pub-item">
+        <div class="pub-title"><a href="https://www.iais.org/uploads/2022/01/Issues_Paper_on_CBC_final.pdf.pdf">Issues Paper on Combating Bribery and Corruption</a></div>
+        <div class="pub-meta">
+          <span class="pub-type ip">Issues paper</span>
+          <span class="meta-sep">·</span>
+          <span class="pub-topic">AML/CFT</span>
+          <span class="meta-sep">·</span>
+          <span class="pub-topic">Governance</span>
+          <span class="meta-sep">·</span>
+          <span class="pub-icp">ICP 21</span>
+          <span class="meta-sep">·</span>
+          <span class="pub-icp">ICP 22</span>
+          <span class="meta-sep">·</span>
+          <span class="pub-icp">ICP 7</span>
+          <span class="meta-sep">·</span>
+          <span class="pub-year">2014</span>
+        </div>
+      </div>
+
+      <div class="pub-item">
+        <div class="pub-title"><a href="https://www.iais.org/uploads/2022/01/Issues_paper_on_policyholder_protection_schemes.pdf.pdf">Issues Paper on Policyholder Protection Schemes</a></div>
+        <div class="pub-meta">
+          <span class="pub-type ip">Issues paper</span>
+          <span class="meta-sep">·</span>
+          <span class="pub-topic">Resolution &amp; recovery</span>
+          <span class="meta-sep">·</span>
+          <span class="pub-icp">ICP 12</span>
+          <span class="meta-sep">·</span>
+          <span class="pub-icp">ICP 1</span>
+          <span class="meta-sep">·</span>
+          <span class="pub-year">2014</span>
+        </div>
+      </div>
+
+      <div class="pub-item">
+        <div class="pub-title"><a href="https://www.iais.org/uploads/2022/01/131030-BRANCHES-ISSUES-PAPER-ToPublish_FINAL.pdf">Issues Paper on Supervision of Cross-Border Operations Through Branches</a></div>
+        <div class="pub-meta">
+          <span class="pub-type ip">Issues paper</span>
+          <span class="meta-sep">·</span>
+          <span class="pub-topic">Governance</span>
+          <span class="meta-sep">·</span>
+          <span class="pub-icp">ICP 25</span>
+          <span class="meta-sep">·</span>
+          <span class="pub-icp">ICP 23</span>
+          <span class="meta-sep">·</span>
+          <span class="pub-icp">ICP 1</span>
+          <span class="meta-sep">·</span>
+          <span class="pub-icp">ICP 2</span>
+          <span class="meta-sep">·</span>
+          <span class="pub-year">2013</span>
+        </div>
+      </div>
+
+      <div class="pub-item">
+        <div class="pub-title"><a href="https://www.iais.org/uploads/2022/01/Application_Paper_on_Regulation_and_Supervision_supporting_Inclusive_Insurance_Markets.pdf.pdf">Application Paper on Regulation and Supervision Supporting Inclusive Insurance Markets</a></div>
+        <div class="pub-meta">
+          <span class="pub-type ap">Application paper</span>
+          <span class="meta-sep">·</span>
+          <span class="pub-topic">Financial inclusion</span>
+          <span class="meta-sep">·</span>
+          <span class="pub-icp">ICP 4</span>
+          <span class="meta-sep">·</span>
+          <span class="pub-icp">ICP 1</span>
+          <span class="meta-sep">·</span>
+          <span class="pub-icp">ICP 19</span>
+          <span class="meta-sep">·</span>
+          <span class="pub-icp">ICP 18</span>
+          <span class="meta-sep">·</span>
+          <span class="pub-year">2012</span>
+        </div>
+      </div>
+
+      <div class="pub-item">
+        <div class="pub-title"><a href="#">Issues Paper on Corporate Governance</a></div>
+        <div class="pub-meta">
+          <span class="pub-type ip">Issues paper</span>
+          <span class="meta-sep">·</span>
+          <span class="pub-topic">Governance</span>
+          <span class="meta-sep">·</span>
+          <span class="pub-icp">ICP 7</span>
+          <span class="meta-sep">·</span>
+          <span class="pub-icp">ICP 5</span>
+          <span class="meta-sep">·</span>
+          <span class="pub-icp">ICP 8</span>
+          <span class="meta-sep">·</span>
+          <span class="pub-icp">ICP 9</span>
+          <span class="meta-sep">·</span>
+          <span class="pub-year">2009</span>
+        </div>
+      </div>
+
+      <div class="pub-item">
+        <div class="pub-title"><a href="https://www.iais.org/uploads/2022/01/issues_in_regulation_and_supervision_of_Takaful.pdf.pdf">Issues in Regulation and Supervision of Takaful (Islamic Insurance)</a></div>
+        <div class="pub-meta">
+          <span class="pub-type ip">Issues paper</span>
+          <span class="meta-sep">·</span>
+          <span class="pub-topic">Financial inclusion</span>
+          <span class="meta-sep">·</span>
+          <span class="pub-icp">ICP 4</span>
+          <span class="meta-sep">·</span>
+          <span class="pub-icp">ICP 7</span>
+          <span class="meta-sep">·</span>
+          <span class="pub-icp">ICP 19</span>
+          <span class="meta-sep">·</span>
+          <span class="pub-year">2006</span>
+        </div>
+      </div>
+
+      <div class="pub-item">
+        <div class="pub-title"><a href="#">Life Insurance Securitisation</a></div>
+        <div class="pub-meta">
+          <span class="pub-type ip">Issues paper</span>
+          <span class="meta-sep">·</span>
+          <span class="pub-topic">Risk management &amp; solvency</span>
+          <span class="meta-sep">·</span>
+          <span class="pub-icp">ICP 13</span>
+          <span class="meta-sep">·</span>
+          <span class="pub-icp">ICP 15</span>
+          <span class="meta-sep">·</span>
+          <span class="pub-icp">ICP 16</span>
+          <span class="meta-sep">·</span>
+          <span class="pub-year">2003</span>
+        </div>
+      </div>
+
+    </div><!-- /pub-list -->
+
+    <!-- PAGINATION -->
+    <nav class="pagination" aria-label="Page navigation">
+      <a class="prev-next" href="#" aria-disabled="true">← Prev</a>
+      <span class="current">1</span>
+      <a href="#">2</a>
+      <a href="#">3</a>
+      <a href="#">4</a>
+      <a href="#">5</a>
+      <span class="ellipsis">…</span>
+      <a href="#">33</a>
+      <a class="prev-next" href="#">Next →</a>
+    </nav>
+
+  </main>
+</div><!-- /publications-layout -->
+
+<!-- ══════════════════════════════════════════════
+     FOOTER (unchanged from live site)
+══════════════════════════════════════════════ -->
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <img src="https://www.iais.org/uploads/2022/02/IAIS_Logo_250px.png" alt="IAIS">
+        <p>The International Association of Insurance Supervisors (IAIS) is a voluntary membership organisation of insurance supervisors and regulators from more than 200 jurisdictions.</p>
+      </div>
+      <div class="footer-col">
+        <h5>About the IAIS</h5>
+        <ul>
+          <li><a href="#">What we do</a></li>
+          <li><a href="#">IAIS Leadership</a></li>
+          <li><a href="#">Members</a></li>
+          <li><a href="#">Governance</a></li>
+          <li><a href="#">Annual Reports</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Activities</h5>
+        <ul>
+          <li><a href="#">ICPs &amp; ComFrame</a></li>
+          <li><a href="#">Supervisory material</a></li>
+          <li><a href="#">Financial stability</a></li>
+          <li><a href="#">Financial inclusion</a></li>
+          <li><a href="#">Capacity building</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Connect</h5>
+        <ul>
+          <li><a href="#">Contact us</a></li>
+          <li><a href="#">Subscribe to newsletters</a></li>
+          <li><a href="#">Member portal</a></li>
+          <li><a href="#">Terms of use</a></li>
+          <li><a href="#">Privacy &amp; cookies</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2024 International Association of Insurance Supervisors. All rights reserved.</span>
+      <div class="social">
+        <a href="#">LinkedIn</a>
+        <a href="#">YouTube</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  function toggleGroup(headerEl) {
+    const body = headerEl.nextElementSibling;
+    const isOpen = !body.classList.contains('hidden');
+    body.classList.toggle('hidden', isOpen);
+    headerEl.classList.toggle('collapsed', isOpen);
+  }
+  function toggleSub(spanEl) {
+    const body = spanEl.nextElementSibling;
+    const isOpen = !body.classList.contains('hidden');
+    body.classList.toggle('hidden', isOpen);
+    spanEl.textContent = isOpen ? '▸ Filter by ICP' : '▾ Hide ICPs';
+  }
+</script>
+</body>
+</html>
