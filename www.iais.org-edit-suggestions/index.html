@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Protection Gaps Library of Initiatives | IAIS</title>
+  <meta name="description" content="Explore initiatives, case studies, and research projects from around the world designed to reduce insurance protection gaps, particularly in the context of natural catastrophe events.">
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;600&family=Roboto+Slab:wght@700&display=swap" rel="stylesheet">
+
+  <!-- Leaflet interactive map -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css"/>
+  <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
+
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+<!-- ══════════════════════════════════════════
+     HEADER
+══════════════════════════════════════════ -->
+<header class="site-header">
+  <div class="container header-inner">
+    <a href="index.html" class="logo">
+      <div class="logo-mark">IAIS</div>
+      <div class="logo-text">
+        <span class="org">International Association of Insurance Supervisors</span>
+        <span class="name">Protection Gaps Library of Initiatives</span>
+      </div>
+    </a>
+
+    <nav class="site-nav" aria-label="Main navigation">
+      <a href="https://www.iais.org/about-the-iais/" target="_blank" rel="noopener">About the IAIS</a>
+      <a href="https://www.iais.org/activities-and-topics/" target="_blank" rel="noopener">Activities &amp; Topics</a>
+      <a href="https://www.iais.org/publications/" target="_blank" rel="noopener">Publications</a>
+      <a href="https://www.iais.org/news-and-events/" target="_blank" rel="noopener">News &amp; Events</a>
+      <a href="https://www.iais.org/protection-gaps-library-of-initiatives/" target="_blank" rel="noopener" class="nav-cta">Full Library</a>
+    </nav>
+
+    <button class="nav-toggle" aria-label="Toggle menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<!-- ══════════════════════════════════════════
+     HERO
+══════════════════════════════════════════ -->
+<section class="hero" aria-labelledby="hero-title">
+  <div class="hero-bg" aria-hidden="true"></div>
+  <div class="container">
+    <div class="hero-content">
+      <h1 id="hero-title">
+        Protection Gaps<br>Library of Initiatives
+      </h1>
+      <p>
+        A curated library of initiatives, case studies, and research projects from around
+        the world that have taken action to reduce insurance protection gaps — with a
+        particular focus on natural catastrophe events.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════
+     STATS BAR
+══════════════════════════════════════════ -->
+<section class="stats-bar" aria-label="Library overview statistics">
+  <div class="container">
+    <div class="stats-inner">
+      <div class="stat-item">
+        <span class="stat-num">4</span>
+        <span class="stat-label">Initiatives</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-num">4</span>
+        <span class="stat-label">Countries featured</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-num">5+</span>
+        <span class="stat-label">Perils addressed</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════
+     MAP
+══════════════════════════════════════════ -->
+<section class="map-section" id="map" aria-labelledby="map-title">
+  <div class="container">
+    <div class="section-header">
+      <p class="section-eyebrow">Global reach</p>
+      <h2 class="section-title" id="map-title">Initiatives Around the World</h2>
+      <p class="section-subtitle">
+        Each marker represents an initiative addressing insurance protection gaps.
+        Click a marker to open its profile.
+      </p>
+    </div>
+    <div id="initiative-map" role="application" aria-label="Interactive map of initiatives"></div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════
+     FILTER BAR
+══════════════════════════════════════════ -->
+<div class="filter-bar" id="initiatives" aria-label="Filter initiatives">
+  <div class="container">
+
+    <!-- Search row -->
+    <div class="filter-search-row">
+      <div class="search-wrap">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+          <circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/>
+        </svg>
+        <input type="search" placeholder="Search initiatives…" aria-label="Search initiatives">
+      </div>
+    </div>
+
+    <!-- Filter chips row -->
+    <div class="filter-inner">
+
+      <div class="filter-group" role="group" aria-label="Filter by peril">
+        <span class="filter-group-label">Peril</span>
+        <div class="filter-chips">
+          <button class="chip active" data-filter="all" data-group="peril">All</button>
+          <button class="chip" data-filter="flood" data-group="peril">Flood</button>
+          <button class="chip" data-filter="cyclone" data-group="peril">Cyclone</button>
+          <button class="chip" data-filter="agriculture" data-group="peril">Agriculture</button>
+          <button class="chip" data-filter="risk-modelling" data-group="peril">Risk modelling</button>
+        </div>
+      </div>
+
+      <div class="filter-group" role="group" aria-label="Filter by economy">
+        <span class="filter-group-label">Economy</span>
+        <div class="filter-chips">
+          <button class="chip active" data-filter="all" data-group="economy">All</button>
+          <button class="chip" data-filter="advanced" data-group="economy">Advanced</button>
+          <button class="chip" data-filter="emde" data-group="economy">EMDE</button>
+        </div>
+      </div>
+
+      <div class="filter-group" role="group" aria-label="Filter by region">
+        <span class="filter-group-label">Region</span>
+        <div class="filter-chips">
+          <button class="chip active" data-filter="all" data-group="region">All</button>
+          <button class="chip" data-filter="europe" data-group="region">Europe</button>
+          <button class="chip" data-filter="asia-pacific" data-group="region">Asia-Pacific</button>
+          <button class="chip" data-filter="latin-america" data-group="region">Latin America</button>
+        </div>
+      </div>
+
+    </div><!-- /.filter-inner -->
+
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     INITIATIVE CARDS
+══════════════════════════════════════════ -->
+<section class="initiatives-section" aria-labelledby="initiatives-title">
+  <div class="container">
+    <div class="grid-header">
+      <h2 id="initiatives-title" class="section-title" style="margin-bottom:0;font-size:1.3rem;">Featured Initiatives</h2>
+      <p class="grid-count">Showing <span>4</span> initiatives</p>
+    </div>
+
+    <div class="card-grid" role="list">
+
+      <!-- ── CARD 1: Flood Re ── -->
+      <article class="card" role="listitem"
+        data-tags="flood advanced public-private partnership uk europe"
+        data-name="Flood Re">
+        <div class="card-img">
+          <img
+            src="images/Flood-Re-chris-gallagher-4zxp5vlmvnI-unsplash.jpg"
+            alt="Flooded residential area in the United Kingdom"
+            loading="lazy">
+          <span class="card-region-badge">Europe</span>
+        </div>
+        <div class="card-body">
+          <div class="card-tags">
+            <span class="tag tag--cyan">Flood</span>
+            <span class="tag">Public-private</span>
+          </div>
+          <h3>Flood Re</h3>
+          <p class="card-country">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/></svg>
+            United Kingdom
+          </p>
+          <p>A government–industry reinsurance scheme making flood insurance available and affordable in the UK.</p>
+        </div>
+        <div class="card-footer">
+          <span class="card-year">Launched 2016</span>
+          <a href="initiatives/flood-re-uk.html" class="card-link">
+            View details
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </a>
+        </div>
+      </article>
+
+      <!-- ── CARD 2: Cyclone Reinsurance Pool ── -->
+      <article class="card" role="listitem"
+        data-tags="flood cyclone advanced public-private pool australia asia-pacific"
+        data-name="Cyclone Reinsurance Pool Australia">
+        <div class="card-img">
+          <img
+            src="images/Cyclone-Reinsurance-Pool-zoe-cornelius-sSRK-tuM0XQ-unsplash.jpg"
+            alt="Tropical coastline in northern Australia"
+            loading="lazy">
+          <span class="card-region-badge">Asia-Pacific</span>
+        </div>
+        <div class="card-body">
+          <div class="card-tags">
+            <span class="tag tag--orange">Cyclone</span>
+            <span class="tag tag--cyan">Flood</span>
+          </div>
+          <h3>Cyclone Reinsurance Pool</h3>
+          <p class="card-country">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/></svg>
+            Australia
+          </p>
+          <p>A government-backed reinsurance pool reducing cyclone insurance premiums for households in high-risk northern Australia.</p>
+        </div>
+        <div class="card-footer">
+          <span class="card-year">Launched 2022</span>
+          <a href="initiatives/cyclone-pool-australia.html" class="card-link">
+            View details
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </a>
+        </div>
+      </article>
+
+      <!-- ── CARD 3: Costa Rica Risk Modelling ── -->
+      <article class="card" role="listitem"
+        data-tags="flood cyclone earthquake risk-modelling emde costa-rica latin-america"
+        data-name="Climate and Disaster Risk Modelling Costa Rica">
+        <div class="card-img">
+          <img
+            src="images/Climate-Risk-Modelling-vincent-branciforti-g0zUgpRaAcs-unsplash.jpg"
+            alt="Landscape in Costa Rica"
+            loading="lazy">
+          <span class="card-region-badge">Latin America</span>
+        </div>
+        <div class="card-body">
+          <div class="card-tags">
+            <span class="tag tag--green">Risk modelling</span>
+            <span class="tag">Capacity building</span>
+          </div>
+          <h3>Climate &amp; Disaster Risk Modelling</h3>
+          <p class="card-country">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/></svg>
+            Costa Rica
+          </p>
+          <p>A national initiative linking improved risk data and modelling with practical financial protection solutions in Costa Rica.</p>
+        </div>
+        <div class="card-footer">
+          <span class="card-year">Launched 2024</span>
+          <a href="initiatives/risk-modelling-costa-rica.html" class="card-link">
+            View details
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </a>
+        </div>
+      </article>
+
+      <!-- ── CARD 4: AUTP Indonesia ── -->
+      <article class="card" role="listitem"
+        data-tags="flood drought agriculture emde indonesia asia-pacific"
+        data-name="Rice Farming Insurance Scheme AUTP Indonesia">
+        <div class="card-img">
+          <img
+            src="images/Rice-Farming-Insurance-Scheme-(AUTP)-sebastian-pena-lambarri-Ke8EuI2xOUc-unsplash.jpg"
+            alt="Rice paddies in Indonesia"
+            loading="lazy">
+          <span class="card-region-badge">Asia-Pacific</span>
+        </div>
+        <div class="card-body">
+          <div class="card-tags">
+            <span class="tag tag--purple">Agriculture</span>
+            <span class="tag tag--cyan">Flood</span>
+          </div>
+          <h3>Rice Farming Insurance Scheme (AUTP)</h3>
+          <p class="card-country">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/></svg>
+            Indonesia
+          </p>
+          <p>Indonesia's national crop insurance programme for smallholder rice farmers, with an 80% government premium subsidy.</p>
+        </div>
+        <div class="card-footer">
+          <span class="card-year">Launched 2015</span>
+          <a href="initiatives/autp-indonesia.html" class="card-link">
+            View details
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </a>
+        </div>
+      </article>
+
+      <div class="no-results" role="status">
+        <p>No initiatives match your current filters. Try clearing your selection.</p>
+      </div>
+
+    </div><!-- /.card-grid -->
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════
+     CTA BAND
+══════════════════════════════════════════ -->
+<section class="cta-band" aria-labelledby="cta-title">
+  <div class="container">
+    <h2 id="cta-title">Want to submit an initiative?</h2>
+    <p>The PGTF Library is an evolving resource. If you are aware of an initiative that addresses insurance protection gaps, we welcome your contribution.</p>
+    <div class="cta-actions">
+      <a href="https://www.iais.org/protection-gaps-library-of-initiatives/" target="_blank" rel="noopener" class="btn btn-primary">Visit full library</a>
+      <a href="https://www.iais.org/about-the-iais/contact/" target="_blank" rel="noopener" class="btn btn-outline">Contact the IAIS</a>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════
+     FOOTER
+══════════════════════════════════════════ -->
+<footer class="site-footer" aria-label="Site footer">
+  <div class="container">
+    <div class="footer-grid">
+
+      <div class="footer-brand">
+        <a href="index.html" class="logo" aria-label="IAIS home">
+          <div class="logo-mark" style="width:40px;height:40px;font-size:15px;">IAIS</div>
+          <div class="logo-text">
+            <span class="org">International Association of Insurance Supervisors</span>
+          </div>
+        </a>
+        <p style="margin-top:14px;">
+          The IAIS is a voluntary membership organisation of insurance supervisors and
+          regulators from more than 200 jurisdictions. It sets global standards for
+          insurance supervision and supports sound insurance markets.
+        </p>
+      </div>
+
+      <div class="footer-col">
+        <h4>Library</h4>
+        <ul>
+          <li><a href="index.html">All initiatives</a></li>
+          <li><a href="initiatives/flood-re-uk.html">Flood Re (UK)</a></li>
+          <li><a href="initiatives/cyclone-pool-australia.html">Cyclone Pool (Australia)</a></li>
+          <li><a href="initiatives/risk-modelling-costa-rica.html">Risk Modelling (Costa Rica)</a></li>
+          <li><a href="initiatives/autp-indonesia.html">AUTP (Indonesia)</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>IAIS</h4>
+        <ul>
+          <li><a href="https://www.iais.org/about-the-iais/" target="_blank" rel="noopener">About the IAIS</a></li>
+          <li><a href="https://www.iais.org/activities-and-topics/" target="_blank" rel="noopener">Activities &amp; Topics</a></li>
+          <li><a href="https://www.iais.org/publications/" target="_blank" rel="noopener">Publications</a></li>
+          <li><a href="https://www.iais.org/consultations/" target="_blank" rel="noopener">Consultations</a></li>
+          <li><a href="https://www.iais.org/news-and-events/" target="_blank" rel="noopener">News &amp; Events</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Legal</h4>
+        <ul>
+          <li><a href="https://www.iais.org/privacy-policy/" target="_blank" rel="noopener">Privacy Policy</a></li>
+          <li><a href="https://www.iais.org/terms-of-use/" target="_blank" rel="noopener">Terms of Use</a></li>
+          <li><a href="https://www.iais.org/disclaimer/" target="_blank" rel="noopener">Disclaimer</a></li>
+        </ul>
+      </div>
+
+    </div><!-- /.footer-grid -->
+
+    <div class="footer-bottom">
+      <p>&copy; 2024 International Association of Insurance Supervisors. All rights reserved.</p>
+      <div class="social-links">
+        <a href="https://www.linkedin.com/company/iaisweb/" target="_blank" rel="noopener" class="social-link" aria-label="LinkedIn">in</a>
+        <a href="https://www.youtube.com/c/iaisweb" target="_blank" rel="noopener" class="social-link" aria-label="YouTube">▶</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script src="js/main.js"></script>
+</body>
+</html>
